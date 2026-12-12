@@ -9,7 +9,7 @@ import { BASE_STYLE, DIALOG_STYLE, MOTION_STYLE, SeedboxBase, TORRENTS_REFRESH }
 export const FULL_STYLE = `
   .content { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 12px; }
   .speeds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .speed { position: relative; overflow: hidden; border-radius: 12px; padding: 10px 12px; min-width: 0;
+  .speed { position: relative; overflow: hidden; border-radius: 10px; padding: 10px 12px; min-width: 0;
            background: var(--secondary-background-color, rgba(127,127,127,.08)); }
   .speed > :not(.spark) { position: relative; }
   /* The 24 h curve in its own 24 px band under the rate and its total, never behind the text. */
@@ -34,16 +34,17 @@ export const FULL_STYLE = `
   .count-tile .k { font-size: 11px; color: var(--secondary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   .count-tile .v { font-size: 14px; font-weight: 500; }
   .count-tile.crit .v { color: var(--sb-crit); }
-  /* Action buttons: outlined, never filled; an active alternative speed is tinted in the accent colour. */
+  /* Action buttons (ha-* charter): outlined on a see-through face, never filled; an active alternative speed gets the
+     accent outline and icon. */
   .actions { display: flex; flex-wrap: wrap; gap: 6px; }
-  .act { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 16px; font: inherit; font-size: 13px;
-         cursor: pointer; background: transparent; color: var(--primary-text-color); border: 1px solid var(--divider-color, rgba(127,127,127,.3));
+  .act { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 18px; font: inherit; font-size: 13px;
+         font-weight: 500; cursor: pointer; background: transparent; color: var(--primary-text-color);
+         border: 1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent);
          min-width: 0; max-width: 100%; box-sizing: border-box; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
   .act span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .act .icon { width: 18px; height: 18px; color: var(--secondary-text-color); }
-  .act:hover:not(:disabled) { background: color-mix(in srgb, var(--secondary-text-color) 10%, transparent); }
-  .act.on { color: var(--sb-accent); border-color: color-mix(in srgb, var(--sb-accent) 50%, transparent);
-            background: color-mix(in srgb, var(--sb-accent) 10%, transparent); }
+  .act:hover:not(:disabled) { background: color-mix(in srgb, var(--sb-accent) 8%, transparent); border-color: color-mix(in srgb, var(--sb-accent) 40%, transparent); }
+  .act.on { color: color-mix(in srgb, var(--sb-accent) 40%, var(--primary-text-color, #212121)); border-color: color-mix(in srgb, var(--sb-accent) 60%, transparent); }
   .act.on .icon { color: var(--sb-accent); }
   .act:disabled { opacity: .45; cursor: default; }
   .act:focus-visible { outline: 2px solid var(--sb-accent); outline-offset: 2px; }

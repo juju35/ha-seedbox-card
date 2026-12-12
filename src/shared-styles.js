@@ -89,9 +89,13 @@ export const DIALOG_STYLE = `
            box-sizing: border-box; border-radius: 14px; padding: 16px; box-shadow: 0 8px 30px rgba(0,0,0,.4); display: flex; flex-direction: column; gap: 12px; }
   .modal .msg { font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
   .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
-  .modal-actions .btn { border: none; border-radius: 8px; padding: 8px 14px; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
-                        background: var(--secondary-background-color, rgba(127,127,127,.12)); color: var(--primary-text-color); }
-  .modal-actions .btn.primary { background: color-mix(in srgb, var(--sb-accent) 15%, transparent); color: var(--sb-accent); }
+  /* No filled button (ha-* charter): outlined on a see-through face, the confirmation in the accent outline. */
+  .modal-actions .btn { display: inline-flex; align-items: center; gap: 6px; border-radius: 18px; padding: 7px 13px; font: inherit; font-size: 13px;
+                        font-weight: 500; cursor: pointer; background: transparent; color: var(--primary-text-color);
+                        border: 1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); }
+  .modal-actions .btn:hover { background: color-mix(in srgb, var(--sb-accent) 8%, transparent); border-color: color-mix(in srgb, var(--sb-accent) 40%, transparent); }
+  .modal-actions .btn.primary { border-color: color-mix(in srgb, var(--sb-accent) 60%, transparent);
+                                color: color-mix(in srgb, var(--sb-accent) 40%, var(--primary-text-color, #212121)); }
   .modal-actions .btn:focus-visible { outline: 2px solid var(--sb-accent); outline-offset: 2px; }
 `;
 
