@@ -70,8 +70,6 @@ export class SeedboxEditorBase extends HTMLElement {
     const toggles = this.constructor.toggles;
     if (!this._form) {
       this._form = document.createElement("ha-form");
-      this._form.computeLabel = (s) => t(this._hass, this._config, s.name);
-      this._form.computeHelper = (s) => STRINGS[lang(this._hass, this._config)][`${s.name}_helper`];
       this._form.addEventListener("value-changed", (ev) => {
         ev.stopPropagation();
         const config = { ...ev.detail.value };
@@ -96,10 +94,16 @@ export class SeedboxEditorBase extends HTMLElement {
       this._dataKey = dataKey;
       this._form.data = data;
     }
-    const schemaKey = JSON.stringify([clients, lang(this._hass, this._config)]);
+    // The schema carries translated labels: it is set again when they change too, e.g. once the language's
+    // translations have loaded after a first render in English, with new label functions so that the field names are
+    // translated again as well.
+    const schema = this._schema(clients);
+    const schemaKey = JSON.stringify([lang(this._hass, this._config), schema, t(this._hass, this._config, "title")]);
     if (schemaKey !== this._schemaKey) {
       this._schemaKey = schemaKey;
-      this._form.schema = this._schema(clients);
+      this._form.computeLabel = (s) => t(this._hass, this._config, s.name);
+      this._form.computeHelper = (s) => STRINGS[lang(this._hass, this._config)][`${s.name}_helper`];
+      this._form.schema = schema;
     }
   }
 }

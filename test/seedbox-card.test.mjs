@@ -19,6 +19,7 @@ const {
   SeedboxMiniCard,
   SeedboxCardEditor,
   SeedboxMiniCardEditor,
+  STRINGS,
 } = load("seedbox-card.js", [
   "resolve",
   "findClient",
@@ -35,6 +36,7 @@ const {
   "SeedboxMiniCard",
   "SeedboxCardEditor",
   "SeedboxMiniCardEditor",
+  "STRINGS",
 ]);
 
 // Values built in the card's own context have other Array / Object prototypes: compared as plain data.
@@ -449,4 +451,29 @@ test("a minute timer while on the page keeps the history fresh on an idle client
   assert.ok(el._tick, "a timer is set");
   el.disconnectedCallback();
   assert.equal(el._tick, null, "and cleared");
+});
+
+test("editor: schema and labels set again once the language's translations are in", () => {
+  // Until its file has loaded, a language reads the English texts (scripts/i18n-split.mjs).
+  const fr = { ...STRINGS.fr };
+  for (const k of Object.keys(fr)) STRINGS.fr[k] = STRINGS.en[k];
+  try {
+    const ed = new SeedboxCardEditor();
+    ed.appendChild = () => {};
+    ed.dispatchEvent = () => {};
+    const config = { client: "tr", language: "fr" };
+    ed.setConfig(config);
+    ed.hass = tr;
+    const form = ed._form;
+    const [schema, label] = [form.schema, form.computeLabel];
+    assert.equal(label({ name: "title" }), STRINGS.en.title);
+    Object.assign(STRINGS.fr, fr);
+    // The redraw the translations loader asks for once the file is in.
+    ed.setConfig(config);
+    assert.notEqual(form.schema, schema);
+    assert.notEqual(form.computeLabel, label);
+    assert.equal(form.computeLabel({ name: "title" }), fr.title);
+  } finally {
+    Object.assign(STRINGS.fr, fr);
+  }
 });
