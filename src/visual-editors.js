@@ -112,6 +112,7 @@ export class SeedboxCardEditor extends SeedboxEditorBase {
   static get toggles() {
     return [
       ["illustration", true],
+      ["animations", true],
       ["show_title", true],
       ["show_subtitle", true],
       ["show_speeds", true],
@@ -129,6 +130,7 @@ export class SeedboxMiniCardEditor extends SeedboxEditorBase {
   static get toggles() {
     return [
       ["illustration", true],
+      ["animations", true],
       ["show_title", true],
       ["show_subtitle", true],
       ["show_history", true],
