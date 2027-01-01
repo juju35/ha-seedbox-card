@@ -64,6 +64,7 @@ export default {
   zoom_helper: "Пребацује мини картицу на целу картицу и назад",
   language: "Језик",
   lang_auto: "Аутоматски",
+  animations: "Анимације",
   illustration: "Анимирана илустрација",
   illustration_theme: "Тема илустрације",
   theme_auto: "Аутоматски (прати тему)",

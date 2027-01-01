@@ -158,6 +158,7 @@ language: fr
 | `client` | both | First client | Torrent client to display: its device name (as shown in Home Assistant) or its device id (set by the visual editor) |
 | `title` | both | Client name | Card title |
 | `illustration` | both | `true` | Animated illustrated header (the seedbox and its swarm of peers, following the status); `false` keeps the classic header |
+| `animations` | both | `true` | The animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | both | `auto` | Picture of the illustration: `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` |
 | `show_title` | both | `true` | Show the title in the header (e.g. `false` under a section heading of your own) |
 | `show_subtitle` | both | `true` | Show the subtitle (client, free space) under the title and the status |
